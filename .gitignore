@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+.next/
+out/
+dist/
+build/
+.vercel/
+
+*.log
+
+/backend/uploads/*
+!/backend/uploads/default.jpg
+!/backend/uploads/homemain_connection.jpg

@@ -1,0 +1,49 @@
+POST http://localhost:9090/register HTTP/1.1
+Content-Type: application/json
+
+{
+  "username": "rahul1",
+  "password": "a",
+  "email": "rahul@gmail.com",
+  "name": "Rahul"
+}
+###
+POST http://localhost:9090/login HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "krishna",
+  "password": "krishna"
+}
+###
+GET http://localhost:9090/get_user_and_profile
+Content-Type: application/json
+
+{
+    "token": "afe2848536a2d8e8d91a408fa6f6e936a3625ae697f62d885d4350c7d4750d27"
+}
+###
+POST http://localhost:9090/update_profile_data
+Content-Type: application/json
+
+{
+  "token": "f84d7c1bc22558c326c136fba4c17176f76ebd53a0a01ed8a4d2da9634b7284b",
+  "bio": "",
+  "currentPost": "President",
+  "pastWork": [
+    {
+      "company": "VitsKrafy",
+      "position": "MD",
+      "years": "9+"
+    }
+  ],
+  "education": [
+    {
+      "school": "IIT",
+      "degree": "B.Tech",
+      "fieldOfStudy": "2015-2019"
+    }
+  ]
+}
+###
+GET http://localhost:9090/user/get_all_users
