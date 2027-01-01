@@ -9,6 +9,7 @@ import { useParams } from "next/navigation";
 import {
   getAllUsers,
   getConnectionsRequest,
+  getMyConnectionRequests,
   sendConnectionRequest,
 } from "@/config/redux/action/authAction/page";
 import { BASE_URL, clientServer } from "@/config/page";
@@ -30,6 +31,7 @@ function ViewProfileContent({ userProfile }) {
     await dispatch(getAllPosts());
     if (token) {
       await dispatch(getConnectionsRequest({ token }));
+      await dispatch(getMyConnectionRequests({ token }));
     }
   };
 
@@ -84,7 +86,26 @@ function ViewProfileContent({ userProfile }) {
         setIsConnectionNull(false);
       }
     }
-  }, [authState?.connections, profile?.userId?._id]);
+    if (
+      authState.connectionRequest.some(
+        (user) => user?.userId?._id === profile?.userId?._id,
+      )
+    ) {
+      setIsCurrentUserInConnection(true);
+
+      if (
+        authState.connectionRequest.find(
+          (user) => user?.userId?._id === profile?.userId?._id,
+        )?.status_accepted !== null
+      ) {
+        setIsConnectionNull(false);
+      }
+    }
+  }, [
+    authState?.connections,
+    profile?.userId?._id,
+    authState?.connectionRequest,
+  ]);
 
   useEffect(() => {
     getUsersPost();
